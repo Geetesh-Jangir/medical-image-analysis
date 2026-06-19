@@ -1,89 +1,168 @@
-# 🩺 Pneumonia Detection using Chest X-ray Images  
+# 🩺 Medical Image Analysis for Pneumonia Detection
 
-## 📌 Project Overview
-This project implements a **Deep Learning pipeline** to detect **Pneumonia** from **Chest X-ray images**.  
+## 📌 Problem Statement
 
-The workflow includes:  
-- Exploratory Data Analysis (EDA) and visualization  
-- Baseline CNN Model  
-- **Transfer Learning with ResNet152V2**  
-- **Fine-tuning for improved accuracy**  
-- Model evaluation with confusion matrix, classification report, and ROC-AUC  
+Pneumonia is one of the leading causes of death from infectious diseases worldwide, especially among children and older adults. Early detection through chest X-ray analysis can significantly improve treatment outcomes and reduce mortality rates.
+
+This project uses Deep Learning and Transfer Learning techniques to automatically classify chest X-ray images as **Pneumonia** or **Normal**, assisting healthcare professionals in faster diagnosis.
 
 ---
 
-## 🎯 Objectives
-- Load and preprocess Kaggle Chest X-ray dataset  
-- Build a **baseline CNN** for binary classification  
-- Apply **transfer learning with ResNet152V2**  
-- Fine-tune last layers of the pre-trained network  
-- Compare performance of baseline and transfer learning models  
+## 📊 Dataset
+
+This project uses the **Chest X-Ray Images (Pneumonia)** dataset from Kaggle.
+
+Dataset contains chest radiography images belonging to two classes:
+
+* Normal
+* Pneumonia
+
+### Dataset Statistics
+
+| Split      | Images |
+| ---------- | ------ |
+| Training   | 5,232  |
+| Validation | 16     |
+| Test       | 624    |
+| Total      | 5,872  |
+
+The dataset consists of pediatric chest X-ray images collected for pneumonia screening.
+
+Dataset Source:
+https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia
 
 ---
 
-## 📂 Dataset
-- **Source:** [Kaggle – Chest X-ray Pneumonia](https://www.kaggle.com/paultimothymooney/chest-xray-pneumonia)  
-- **Structure:**
+## 🧠 Models Used
+
+### 1. Custom CNN (Baseline Model)
+
+A Convolutional Neural Network was built from scratch using:
+
+* Conv2D Layers
+* Batch Normalization
+* ReLU Activation
+* Max Pooling
+* Dropout
+* Dense Layers
+
+This model serves as the baseline for comparison.
+
+### 2. Transfer Learning Model
+
+The final model uses:
+
+**ResNet152V2**
+
+Pretrained on:
+
+**ImageNet**
+
+Architecture:
+
+* ResNet152V2 (Feature Extractor)
+* Global Average Pooling Layer
+* Dense(128, ReLU)
+* Dropout(0.1)
+* Dense(1, Sigmoid)
+
+The pretrained convolutional layers were initially frozen and later fine-tuned to improve performance.
+
+---
+
+## 📈 Results
+
+### Baseline CNN
+
+| Model      | Test Accuracy |
+| ---------- | ------------- |
+| Custom CNN | 79.6%         |
+
+### Transfer Learning
+
+| Model                           | Test Accuracy |
+| ------------------------------- | ------------- |
+| ResNet152V2 (Transfer Learning) | 93.2%         |
+
+### Comparison
+
+| Method                        | Accuracy |
+| ----------------------------- | -------- |
+| Random Guess                  | 50%      |
+| Custom CNN Baseline           | 79.6%    |
+| ResNet152V2 Transfer Learning | 93.2%    |
+
+### Improvement
+
+The transfer learning approach improved performance by approximately **13.6 percentage points** over the custom CNN baseline.
+
+---
+
+## ⚙️ Technologies Used
+
+* Python
+* TensorFlow
+* Keras
+* NumPy
+* Pandas
+* Matplotlib
+* Scikit-learn
+
+---
+
+## 🚀 How to Run
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/Geetesh-Jangir/medical-image-analysis.git
+cd medical-image-analysis
 ```
-chest_xray/
-├── train/
-│   ├── NORMAL/
-│   ├── PNEUMONIA/
-├── val/
-│   ├── NORMAL/
-│   ├── PNEUMONIA/
-├── test/
-│   ├── NORMAL/
-│   ├── PNEUMONIA/
+
+### 2. Install Dependencies
+
+```bash
+pip install tensorflow pandas numpy matplotlib scikit-learn
 ```
 
----
+### 3. Download Dataset
 
-## 🛠️ Technologies Used
-- **Python 3.x**  
-- **TensorFlow / Keras**  
-- **ResNet152V2 (Transfer Learning + Fine-Tuning)**  
-- **NumPy, Pandas, Matplotlib, Seaborn**  
-- **scikit-learn (metrics & model evaluation)**  
+Download the Chest X-Ray Pneumonia dataset from Kaggle and place it inside the project directory.
 
----
+### 4. Run Notebook
 
-## 📊 Exploratory Data Analysis (EDA)
-- Random visualization of **Normal** and **Pneumonia** images  
-- Class distribution visualization with **pie chart**  
-- Data augmentation applied using `ImageDataGenerator`:
-- Rotation  
-- Width/Height shift  
-- Zoom  
-- Horizontal flip  
+```bash
+jupyter notebook medical_analysis.ipynb
+```
 
----
+or open directly in Google Colab.
 
-## 🤖 Model Architectures
+### 5. Train Model
 
-### 🔹 Baseline CNN
-- Several convolutional and max-pooling layers  
-- Dropout layers to prevent overfitting  
-- Dense layer with sigmoid activation  
-- Achieved **reasonable accuracy** on validation and test sets  
+Run all notebook cells sequentially to:
 
-### 🔹 Transfer Learning with ResNet152V2
-- Pre-trained **ResNet152V2** on ImageNet  
-- Added custom top layers:
-- Global Average Pooling  
-- Dense (128 units, ReLU)  
-- Dropout (0.1)  
-- Output layer (sigmoid)  
-
-### 🔹 Fine-Tuning
-- Unfroze the **last 15 layers** of ResNet152V2  
-- Re-trained with a **lower learning rate**  
-- Improved test accuracy and generalization  
+* Load dataset
+* Preprocess images
+* Train baseline CNN
+* Train ResNet152V2 transfer learning model
+* Evaluate performance
 
 ---
 
-## 📈 Results & Evaluation
-- Accuracy, AUC, Precision, Recall, and F1-score were computed  
-- **Confusion Matrix** and **Classification Report** used for evaluation  
-- **ROC-AUC Score** computed for model performance  
+## 📌 Future Improvements
 
+* Multi-class disease classification
+* Explainable AI using Grad-CAM
+* Web deployment using Streamlit
+* Model quantization for edge devices
+* Ensemble learning with multiple architectures
+
+---
+
+## 👨‍💻 Author
+
+Geetesh Jangir
+
+Bachelor of Computer Applications (BCA)
+
+Machine Learning & Deep Learning Enthusiast
